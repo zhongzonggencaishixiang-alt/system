@@ -1,0 +1,81 @@
+{
+ "title": "2食に減らしても痩せなかった私が、3食で（お客様の声B）",
+ "account": "diet",
+ "cover": {
+  "photo": "../library/新_朝ごはん_プレート.jpg",
+  "small": "沖縄うるま市 耳ツボダイエット",
+  "big": "2食に減らしても\n痩せなかった",
+  "sub": "3食に戻したら、変わり始めた",
+  "seconds": 0.6
+ },
+ "slides": [
+  {
+   "kind": "pop",
+   "photo": "../library/新_朝ごはん_プレート.jpg",
+   "seconds": 2.4,
+   "lines": [
+    "食事を2食に減らしても",
+    "★体重が★",
+    "★減らなかった★"
+   ]
+  },
+  {
+   "kind": "neg",
+   "photo": "../library/新_足元_ベージュ.jpg",
+   "seconds": 2.2,
+   "lines": [
+    "筋トレも",
+    "★続かなかった★"
+   ]
+  },
+  {
+   "kind": "pop",
+   "photo": "../library/自_サロン_ベッド.jpg",
+   "seconds": 2.4,
+   "lines": [
+    "そんなお客様が",
+    "★3食食べて★",
+    "★変わり始めた★"
+   ]
+  },
+  {
+   "kind": "plain",
+   "photo": "photo/b_card.png",
+   "seconds": 4.4
+  },
+  {
+   "kind": "pos",
+   "photo": "../library/video/動画_04_飛行機の窓_島と海_23秒.mp4",
+   "seconds": 2.5,
+   "lines": [
+    "★減らすダイエットより★",
+    "★満たすダイエット★"
+   ]
+  },
+  {
+   "kind": "pos",
+   "photo": "../library/video/動画_12_サロン_キャンドル_7秒.mp4",
+   "seconds": 2.6,
+   "lines": [
+    "ひとりで抱えなくていい",
+    "耳ツボでゆるみながら",
+    "★一緒に整えて★",
+    "★いきませんか★"
+   ]
+  },
+  {
+   "kind": "gift",
+   "photo": "../library/自_ロゴ_キャンドル.jpg",
+   "blur": 10,
+   "seconds": 3.4,
+   "image": "../library/自_LINEプレゼント表紙.png",
+   "top": "公式LINEで無料プレゼント中",
+   "title": [
+    "おデブ脳を書き換える",
+    "魔法のステップ"
+   ],
+   "bottom": "プロフィールのリンクから",
+   "note": "コメントに「ステップ」でも受け取れます"
+  }
+ ]
+}
