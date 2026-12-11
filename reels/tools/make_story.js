@@ -43,6 +43,29 @@ html,body{width:1080px;height:1920px}
 .foot span{background:rgba(250,242,238,.9);padding:6px 22px;border-radius:12px}
 `;
 
+// 色味の切り替え（story.json の "theme"）。指定なしはいつものピンクベージュ
+const THEMES = {
+  sage: `.veil{background:rgba(226,234,222,.55)}
+.wrap{color:#3F4A3C}.tag{background:rgba(240,245,237,.94)}
+.title{color:#6E8B68;background:rgba(240,245,237,.94)}
+.q{color:#3F4A3C}.q .mark,.hl,.lines b{color:#6E8B68}
+.cta{background:#6E8B68}.nums .d{background:#6E8B68}
+.foot{color:#3F4A3C}.foot span{background:rgba(240,245,237,.92)}`,
+  sunset: `.veil{background:rgba(250,226,206,.50)}
+.wrap{color:#5A3E2E}.tag{background:rgba(253,240,228,.94)}
+.title{color:#C46F45;background:rgba(253,240,228,.94)}
+.q{color:#5A3E2E}.q .mark,.hl,.lines b{color:#C46F45}
+.cta{background:#C46F45}.nums .d{background:#C46F45}
+.foot{color:#5A3E2E}.foot span{background:rgba(253,240,228,.92)}`,
+  night: `.veil{background:rgba(30,38,58,.55)}
+.wrap{color:#3A4256}.tag{background:rgba(236,232,244,.94)}
+.title{color:#fff;background:rgba(58,66,98,.88)}
+.q{color:#3A4256}.q .mark,.hl,.lines b{color:#6B6FA8}
+.card{background:rgba(255,255,255,.93)}
+.cta{background:#4A5080}.nums .d{background:#4A5080}
+.foot{color:#fff}.foot span{background:rgba(58,66,98,.85)}`,
+};
+
 function block(b) {
   switch (b.t) {
     case 'tag': return `<div class="tag">${br(b.text)}</div>`;
@@ -69,13 +92,13 @@ function block(b) {
     const f = spec.frames[i];
     const blur = f.blur ? `filter:blur(${f.blur}px);transform:scale(1.05);` : '';
     const bgDiv = f.photo
-      ? `<div class="bg" style="background-image:url('file://${path.join(dir, f.photo)}');${blur}"></div><div class="veil"></div>`
+      ? `<div class="bg" style="background-image:url('file://${path.resolve(dir, f.photo)}');${blur}"></div><div class="veil"></div>`
       : `<div class="bg" style="background:#F6EEEA"></div>`;
     const body = `${bgDiv}
       <div class="wrap">${f.blocks.map(block).join('')}</div>
       ${spec.footer ? `<div class="foot"><span>${esc(spec.footer)}</span></div>` : ''}`;
     const html = path.join(dir, '_story.html');
-    fs.writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${body}</body></html>`);
+    fs.writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"><style>${css}${THEMES[spec.theme] || ''}</style></head><body>${body}</body></html>`);
     await page.goto('file://' + html, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(150);
