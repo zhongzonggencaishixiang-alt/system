@@ -1,0 +1,46 @@
+<title>人を変えるのは難しい</title>
+<meta name="claude:search" content="インスタのリール動画、カバー画像、キャプションをまとめたページ。動画とカバーをスマホに保存し、キャプションをコピーして投稿に使う。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE everyday  IDEA posting kit  PICTURE the reel  COLOUR warm cream + terracotta  TYPE system  LAYOUT stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fdf3ea,#231a15);--ink:light-dark(#5a3e2e,#f3e3d6);--card:light-dark(#fff,#2f241d);--acc:#c46f45}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif;padding-block:24px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+h1{font-size:24px;margin:0 0 14px}h2{font-size:18px;margin:0 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;max-width:1000px}
+.box{background:var(--card);border-radius:14px;padding:14px}
+video,img{width:100%;display:block;border-radius:10px}
+.how{font-size:14px;margin:8px 0 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.7 system-ui,sans-serif;margin:0}
+button{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:16px;font-weight:700;margin-bottom:12px;min-height:44px}
+</style>
+<h1>人を変えるのは難しい（潜在意識リール）</h1>
+<div class="grid">
+<div class="box"><h2>① 動画</h2><video src="reel.mp4" controls playsinline preload="metadata" poster="cover.jpg"></video><p style="margin:12px 0 0"><button id="dl" type="button" data-src="reel.mp4" data-name="人を変えるのは難しい_リール.mp4" style="display:block;width:100%;padding:14px;border:0;border-radius:999px;background:#8a5a3b;color:#fff;font-weight:700;font-size:16px">動画を保存する</button></p><p id="dlmsg" class="how" style="display:none"></p><script>{const b=document.getElementById('dl'),m=document.getElementById('dlmsg');let blob=null;fetch(b.dataset.src).then(r=>r.blob()).then(x=>{blob=x}).catch(()=>{});const say=t=>{m.textContent=t;m.style.display='block'};b.addEventListener('click',async()=>{const d=await window.claude?.use?.('downloads').catch(()=>null);if(!d){say('この画面では保存できません。チャットで送った動画ファイルから保存してください。');return}b.textContent='準備中…';try{if(!blob)blob=await (await fetch(b.dataset.src)).blob();const r=await d.save({filename:b.dataset.name,data:blob});b.textContent='保存しました';say('ギャラリーか「マイファイル」→「ダウンロード」に入っています。')}catch(e){b.textContent='動画を保存する';if(e&&e.code==='declined')return;if(e&&e.code==='rate_limited'){say('少し待ってから、もう一度押してください。');return}say('このアプリでは保存できませんでした。チャットで送った動画ファイルから保存するか、このページをChromeで開いてください。')}})}</script><p class="how">ボタンで保存できない時は、チャットで送った動画ファイルから保存してください。</p></div>
+<div class="box"><h2>② カバー画像</h2><img src="cover.jpg" alt="カバー画像"><p class="how">長押し →「画像をダウンロード」で保存。投稿の時「カバーを編集」→「カメラロールから追加」で選びます。</p></div>
+</div>
+<div class="box" style="max-width:1000px;margin-top:20px"><h2>③ キャプション</h2><button id="cp" type="button">キャプションをコピー</button><pre id="cap">夫に変わってほしくて、何度も伝えてきた。
+でも言えば言うほどすれ違って、私ばかり疲れていく。
+
+人を変えるのは、本当に難しいんです。
+じゃあ、どうすればいいと思いますか？
+
+まずは、自分を大事にすること。
+・やりたくない時は、やらない
+・「やらなきゃ」と自分に負荷をかけない
+・自分の本音を大事にする
+
+そうしていると、なぜか夫が優しくなる。
+気づけば、尽くしてくれるようになるんです。
+
+相手は、自分を映す鏡みたいなもの。
+自分を大事にすると、相手からも大事にされるようになります。
+
+変えるのは相手じゃなく、自分への接し方🌿
+
+頑張らずに叶えるヒントを毎日お届けしています。
+見逃さないように、フォローしておいてください。
+
+#引き寄せ #潜在意識 #40代女性 #頑張らない引き寄せ #夫婦関係 #自分を大切に #鏡の法則</pre></div>
+<script>{const b=document.getElementById('cp');b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('cap').textContent);b.textContent='コピーしました';}catch(e){b.textContent='長押しで選んでコピーしてください';}});}</script>
